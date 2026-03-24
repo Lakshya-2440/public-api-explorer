@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Public API Playground</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Public API Playground</h1>
+        <p>Explore random dogs, jokes, users, and posts!</p>
+      </header>
+      
+      <main class="glass-container">
+        <nav class="tabs">
+          <button class="tab-btn active" data-target="dog-tab">Dog Finder</button>
+          <button class="tab-btn" data-target="joke-tab">Joke Generator</button>
+          <button class="tab-btn" data-target="user-tab">Random User</button>
+          <button class="tab-btn" data-target="post-tab">DummyJSON Posts</button>
+        </nav>
+
+        <section class="tab-content active" id="dog-tab">
+          <h2>Dog Finder</h2>
+          <p>Get a random image of a dog and see its breed.</p>
+          <div class="card">
+            <div class="image-wrapper">
+              <img id="dog-image" src="" alt="Random Dog" style="display: none;" />
+              <div id="dog-loading" class="loader" style="display: none;"></div>
+            </div>
+            <div class="info">
+              <p><strong>Breed:</strong> <span id="dog-breed">Unknown</span></p>
+            </div>
+            <div class="actions">
+              <button id="btn-get-dog" class="btn primary">Get Dog</button>
+              <button id="btn-copy-dog" class="btn secondary">Copy Image URL</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-content" id="joke-tab">
+          <h2>Joke Generator</h2>
+          <p>Get a random setup and punchline to brighten your day.</p>
+          <div class="card">
+            <div class="joke-wrapper">
+              <div id="joke-loading" class="loader" style="display: none;"></div>
+              <p id="joke-setup" class="setup">Click below to get a joke...</p>
+              <p id="joke-punchline" class="punchline"></p>
+            </div>
+            <div class="actions">
+              <button id="btn-get-joke" class="btn primary">Next Joke</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-content" id="user-tab">
+          <h2>Random User Profile</h2>
+          <p>Generate a random user and view their details.</p>
+          <div class="card user-card">
+            <div class="user-header">
+              <img id="user-photo" src="" alt="User Photo" style="display: none;"/>
+              <div id="user-photo-placeholder" class="placeholder-circle"></div>
+            </div>
+            <div id="user-details" class="user-details">
+              <h3 id="user-name">User Name</h3>
+              <p><strong>Email:</strong> <span id="user-email">...</span></p>
+              <p><strong>Country:</strong> <span id="user-country">...</span></p>
+              <p><strong>Age:</strong> <span id="user-age">...</span></p>
+            </div>
+            <div id="user-loading" class="loader" style="display: none;"></div>
+            <div class="actions">
+              <button id="btn-get-user" class="btn primary">Get User</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-content" id="post-tab">
+          <h2>DummyJSON Posts</h2>
+          <p>Fetch random posts and their comments in English.</p>
+          <div class="card">
+             <div id="post-loading" class="loader" style="display: none;"></div>
+             <div class="post-content">
+               <h3 id="post-title">Post Title</h3>
+               <p id="post-body">Post body formatting will appear here.</p>
+             </div>
+             <div class="comments-section" id="post-comments-container" style="display: none;">
+                <h4>Comments</h4>
+                <ul id="post-comments"></ul>
+             </div>
+             <div class="actions">
+              <button id="btn-get-post" class="btn primary">Get Random Post</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
